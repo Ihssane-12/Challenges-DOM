@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .card {
+            width: 260px;
+            padding: 16px;
+            margin-top: 16px;
+            border-radius: 10px;
+            border: 1px solid #d0d0d0;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card.light-mode {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            border-color: #d0d0d0;
+        }
+
+        .card.dark-mode {
+            background-color: #1f1f1f;
+            color: #f2f2f2;
+            border-color: #3a3a3a;
+        }
+
+        .multi-step-form {
+            width: 320px;
+            padding: 16px;
+            margin-top: 16px;
+            border-radius: 10px;
+            border: 1px solid #d0d0d0;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-controls {
+            margin-top: 12px;
+        }
+
+        .tweet-wrapper {
+            width: 320px;
+            margin-top: 16px;
+        }
+
+        .tweet-wrapper textarea {
+            width: 100%;
+            min-height: 90px;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .limit-exceeded {
+            color: #c62828;
+        }
+
+        .rating-wrapper {
+            margin-top: 16px;
+        }
+
+        .stars {
+            display: inline-flex;
+            gap: 6px;
+            font-size: 30px;
+            user-select: none;
+        }
+
+        .star {
+            color: #bdbdbd;
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+
+        .star.active {
+            color: #fbc02d;
+        }
+
+        .todo-wrapper {
+            width: 320px;
+            margin-top: 16px;
+        }
+
+        .todo-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .todo-controls input {
+            flex: 1;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .todo-list {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .todo-list li {
+            cursor: pointer;
+            margin-bottom: 6px;
+        }
+
+        .search-wrapper {
+            width: 320px;
+            margin-top: 16px;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            margin-bottom: 8px;
+        }
+
+        .name-list {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .name-list li {
+            margin-bottom: 6px;
+        }
+
+        .stopwatch-wrapper {
+            width: 320px;
+            margin-top: 16px;
+        }
+
+        .stopwatch-display {
+            font-size: 28px;
+            font-family: monospace;
+            margin: 8px 0;
+        }
+
+        .stopwatch-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 340px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+
+        .modal-actions {
+            margin-top: 12px;
+        }
+
+        .tabs-wrapper {
+            width: 360px;
+            margin-top: 16px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .tab-btn.active {
+            background-color: #1976d2;
+            color: #ffffff;
+        }
+
+        .tab-panel {
+            display: none;
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .calculator-wrapper {
+            width: 360px;
+            margin-top: 16px;
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        .calculator-inputs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .calculator-inputs input {
+            flex: 1;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .calculator-actions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .dnd-wrapper {
+            width: 520px;
+            margin-top: 16px;
+        }
+
+        .dnd-columns {
+            display: flex;
+            gap: 12px;
+        }
+
+        .dnd-column {
+            flex: 1;
+            min-height: 180px;
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            padding: 10px;
+            box-sizing: border-box;
+            background-color: #fafafa;
+        }
+
+        .dnd-column.drag-over {
+            border-color: #1976d2;
+            background-color: #eef5ff;
+        }
+
+        .dnd-item {
+            padding: 8px;
+            border: 1px solid #c9c9c9;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background-color: #ffffff;
+            cursor: move;
+        }
+
+        .users-wrapper {
+            width: 720px;
+            margin-top: 16px;
+        }
+
+        .user-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .user-card {
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #ffffff;
+        }
+
+        .user-card h4 {
+            margin: 0 0 6px;
+        }
+
+        .scroll-progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #e0e0e0;
+            z-index: 999;
+        }
+
+        .scroll-progress-fill {
+            height: 100%;
+            width: 0;
+            background-color: #1976d2;
+            transition: width 0.05s linear;
+        }
+
+        body {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress-track">
+        <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
+    </div>
+
+    <button id="change-color-btn">Change Background Color</button>
+
+    <p id="counter-value">0</p>
+    <button id="increment-btn">Increment</button>
+    <button id="decrement-btn">Decrement</button>
+    <button id="reset-btn">Reset</button>
+
+    <input id="live-input" type="text" placeholder="Type something...">
+    <p id="live-output"></p>
+
+    <button id="toggle-theme-btn">Toggle Card Theme</button>
+    <div id="theme-card" class="card light-mode">
+        <h3>Theme Card</h3>
+        <p>This card switches between light and dark mode.</p>
+    </div>
+
+    <button id="quote-btn">Show Random Quote</button>
+    <p id="quote-output"></p>
+
+    <div class="multi-step-form" id="multi-step-form">
+        <div class="form-step active">
+            <label for="first-name">First Name</label>
+            <input id="first-name" type="text" placeholder="Enter first name">
+        </div>
+
+        <div class="form-step">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Enter email">
+        </div>
+
+        <div class="form-step">
+            <label for="city">City</label>
+            <input id="city" type="text" placeholder="Enter city">
+        </div>
+
+        <div class="form-controls">
+            <button id="prev-step-btn" type="button">Previous</button>
+            <button id="next-step-btn" type="button">Next</button>
+        </div>
+    </div>
+
+    <div class="tweet-wrapper">
+        <textarea id="tweet-text" placeholder="Write your message..."></textarea>
+        <p id="tweet-count">0 / 280</p>
+    </div>
+
+    <div class="rating-wrapper">
+        <p>Rate this page:</p>
+        <div class="stars" id="star-list" aria-label="Star rating">
+            <span class="star" data-value="1" role="button" tabindex="0">★</span>
+            <span class="star" data-value="2" role="button" tabindex="0">★</span>
+            <span class="star" data-value="3" role="button" tabindex="0">★</span>
+            <span class="star" data-value="4" role="button" tabindex="0">★</span>
+            <span class="star" data-value="5" role="button" tabindex="0">★</span>
+        </div>
+        <p id="rating-output">Selected rating: 0</p>
+    </div>
+
+    <div class="todo-wrapper">
+        <h3>Todo List</h3>
+        <div class="todo-controls">
+            <input id="todo-input" type="text" placeholder="Add a task...">
+            <button id="add-task-btn" type="button">Add</button>
+        </div>
+        <ul id="todo-list" class="todo-list"></ul>
+    </div>
+
+    <div class="search-wrapper">
+        <h3>Name Filter</h3>
+        <input id="name-filter-input" type="text" placeholder="Search names...">
+        <ul id="name-list" class="name-list">
+            <li>Alice</li>
+            <li>Bob</li>
+            <li>Charlie</li>
+            <li>Diana</li>
+            <li>Edward</li>
+            <li>Fatima</li>
+        </ul>
+    </div>
+
+    <div class="stopwatch-wrapper">
+        <h3>Stopwatch</h3>
+        <p id="stopwatch-display" class="stopwatch-display">00:00:000</p>
+        <div class="stopwatch-controls">
+            <button id="start-stopwatch-btn" type="button">Start</button>
+            <button id="stop-stopwatch-btn" type="button">Stop</button>
+            <button id="reset-stopwatch-btn" type="button">Reset</button>
+        </div>
+    </div>
+
+    <button id="open-modal-btn" type="button">Open Modal</button>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Modal Popup</h3>
+            <p>Click outside this box or use the button below to close.</p>
+            <div class="modal-actions">
+                <button id="close-modal-btn" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tabs-wrapper">
+        <h3>Tabs</h3>
+        <div class="tab-buttons" id="tab-buttons">
+            <button class="tab-btn active" type="button" data-tab="tab-1">Tab 1</button>
+            <button class="tab-btn" type="button" data-tab="tab-2">Tab 2</button>
+            <button class="tab-btn" type="button" data-tab="tab-3">Tab 3</button>
+        </div>
+
+        <div id="tab-1" class="tab-panel active">
+            <p>Content for tab one.</p>
+        </div>
+        <div id="tab-2" class="tab-panel">
+            <p>Content for tab two.</p>
+        </div>
+        <div id="tab-3" class="tab-panel">
+            <p>Content for tab three.</p>
+        </div>
+    </div>
+
+    <div class="calculator-wrapper">
+        <h3>Calculator</h3>
+        <div class="calculator-inputs">
+            <input id="calc-first" type="number" placeholder="First number">
+            <input id="calc-second" type="number" placeholder="Second number">
+        </div>
+        <div class="calculator-actions">
+            <button id="calc-add" type="button">+</button>
+            <button id="calc-subtract" type="button">-</button>
+            <button id="calc-multiply" type="button">*</button>
+            <button id="calc-divide" type="button">/</button>
+        </div>
+        <p id="calc-result">Result: 0</p>
+    </div>
+
+    <div class="dnd-wrapper">
+        <h3>Drag and Drop</h3>
+        <div class="dnd-columns">
+            <div class="dnd-column" id="left-column">
+                <p>Column A</p>
+                <div class="dnd-item" id="item-1" draggable="true">Task 1</div>
+                <div class="dnd-item" id="item-2" draggable="true">Task 2</div>
+                <div class="dnd-item" id="item-3" draggable="true">Task 3</div>
+            </div>
+            <div class="dnd-column" id="right-column">
+                <p>Column B</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="users-wrapper">
+        <h3>Users API</h3>
+        <button id="load-users-btn" type="button">Load Users</button>
+        <p id="users-status"></p>
+        <div id="user-cards" class="user-cards"></div>
+    </div>
+
+    <script src="ChangerDeCouleur.js"></script>
+    <script src="Counter.js"></script>
+    <script src="AfficherLaSaisie.js"></script>
+    <script src="ToggleDarkLight.js"></script>
+    <script src="Générateurdecitations.js"></script>
+    <script src="Multi-stepForm.js"></script>
+    <script src="TwiterCounter.js"></script>
+    <script src="StarRating.js"></script>
+    <script src="LocalStorageToDo.js"></script>
+    <script src="searchFilter.js"></script>
+    <script src="chronometer.js"></script>
+    <script src="Modal.js"></script>
+    <script src="Tabs.js"></script>
+    <script src="Calculator.js"></script>
+    <script src="Drapanddrop.js"></script>
+    <script src="BarScroll.js"></script>
+    <script src="fetchapi.js"></script>
+</body>
+</html>
